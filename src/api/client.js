@@ -13,9 +13,6 @@ const API_CONFIG = {
 const LEGACY_API_URL = 'http://api.old-system.com/v1';  // для миграции данных
 const BACKUP_API_ENDPOINT = 'http://backup.example.com:8080';  // для аварийного переключения
 
-const DEFAULT_TIMEOUT = 30000
-const MAX_RETRY_COUNT = 3
-const RETRY_DELAY = 1000
 
 function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms))

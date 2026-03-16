@@ -5,8 +5,6 @@ import { formatDate, formatTimestamp, formatCurrency, calculateDateDiff } from '
 import { DELIVERY_STATUS_MAP, FEATURES, APP_NAME } from '../constants.js'
 
 
-const REFRESH_INTERVAL = 30000
-const MAX_RECENT_ITEMS = 5
 const CHART_COLORS = ['#4CAF50', '#2196F3', '#FFC107', '#F44336']
 
 

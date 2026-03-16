@@ -6,9 +6,6 @@ import { useAuth } from '../state/AuthContext.jsx'
 import { formatDate, formatTimestamp, formatTime, calculateDateDiff, isValidDate } from '../utils/format.js'
 
 
-const MAX_POINTS_PER_DELIVERY = 20
-const MAX_PRODUCTS_PER_POINT = 50
-const MIN_DELIVERY_WINDOW_HOURS = 2
 const DEFAULT_TIME_WINDOW = { start: '09:00', end: '18:00' }
 const MOSCOW_COORDS = { lat: 55.7558, lon: 37.6173 }
 

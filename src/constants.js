@@ -72,3 +72,39 @@ export const PAGINATION = {
   DEFAULT_SIZE: PAGE_SIZE,
   MAX_SIZE: 100
 }
+
+// src/config/constants.js
+export const API_CONFIG = {
+  TIMEOUT_MS: 30000,
+  MAX_RETRIES: 3,
+  RETRY_DELAY_MS: 1000
+};
+
+export const UI_CONFIG = {
+  AUTO_REFRESH_INTERVALS: {
+    DASHBOARD_MS: 30000,
+    DELIVERIES_MS: 60000
+  },
+  MAX_DISPLAY_ITEMS: 50,
+  MAX_RECENT_ITEMS: 5
+};
+
+export const VALIDATION_CONFIG = {
+  DELIVERY: {
+    MAX_POINTS: 20,
+    MIN_WINDOW_HOURS: 2,
+    MAX_PRODUCTS_PER_POINT: 50
+  },
+  LOGIN: {
+    MAX_ATTEMPTS: 5,
+    LOCKOUT_DURATION_MS: 300000,
+    MIN_PASSWORD_LENGTH: 6
+  }
+};
+
+export const DEFAULT_COORDINATES = {
+  MOSCOW: { lat: 55.7558, lng: 37.6173 }
+};
+
+// Использовать импортированные константы
+import { API_CONFIG, UI_CONFIG, VALIDATION_CONFIG } from './config/constants'
