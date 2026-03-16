@@ -332,184 +332,50 @@ export default function DeliveriesPage() {
     }
   }
 
-  const handleEditDelivery = (delivery) => {
-    if (!delivery.canEdit) return
-    setEditingDelivery(delivery)
-    setForm({
-      courierId: delivery.courier?.id || '',
-      vehicleId: delivery.vehicle?.id || '',
-      deliveryDate: delivery.deliveryDate,
-      timeStart: delivery.timeStart,
-      timeEnd: delivery.timeEnd,
-      points: delivery.deliveryPoints.map((point) => ({
-        sequence: point.sequence,
-        latitude: point.latitude,
-        longitude: point.longitude,
-        products: point.products.map((product) => ({
-          productId: product.product.id,
-          quantity: product.quantity
-        }))
-      }))
-    })
-  }
+// DeliveriesPage.jsx - разбить на маленькие методы
+const prepareGenerationData = (generationDates) => {
+  return generationDates.reduce((acc, dateEntry) => {
+    if (!dateEntry.date) return acc;
+    
+    acc[dateEntry.date] = dateEntry.deliveries.map(prepareDeliveryData);
+    return acc;
+  }, {});
+};
 
-  const applyFilters = (event) => {
-    event.preventDefault()
-    setFilters(filterForm)
-  }
+const prepareDeliveryData = (delivery) => ({
+  route: prepareRoutePoints(delivery.route),
+  products: prepareProducts(delivery.products)
+});
 
-  const clearFilters = () => {
-    setFilterForm({ date: '', courier_id: '', status: '' })
-    setFilters({ date: '', courier_id: '', status: '' })
-  }
+const prepareRoutePoints = (route) => 
+  route.map(point => ({
+    sequence: Number(point.sequence),
+    latitude: Number(point.latitude),
+    longitude: Number(point.longitude)
+  }));
 
-  // === Функции для массовой генерации ===
-  const addGenerationDate = () => {
-    setGenerationDates((prev) => [...prev, createGenerationDate()])
-  }
+const prepareProducts = (products) => 
+  products
+    .filter(p => p.productId)
+    .map(p => ({
+      productId: Number(p.productId),
+      quantity: Number(p.quantity)
+    }));
 
-  const removeGenerationDate = (dateIndex) => {
-    setGenerationDates((prev) => {
-      if (prev.length === 1) return prev
-      return prev.filter((_, idx) => idx !== dateIndex)
-    })
+const handleGenerateDeliveries = async (event) => {
+  event.preventDefault();
+  setGenerationError(null);
+  
+  try {
+    const deliveryData = prepareGenerationData(generationDates);
+    const response = await api.deliveries.generate(token, { deliveryData });
+    
+    setGenerationResult(response);
+    await loadDeliveries();
+  } catch (err) {
+    setGenerationError(err.message);
   }
-
-  const updateGenerationDateField = (dateIndex, value) => {
-    setGenerationDates((prev) => {
-      const dates = [...prev]
-      dates[dateIndex] = { ...dates[dateIndex], date: value }
-      return dates
-    })
-  }
-
-  const addDeliveryToDate = (dateIndex) => {
-    setGenerationDates((prev) => {
-      const dates = [...prev]
-      dates[dateIndex] = {
-        ...dates[dateIndex],
-        deliveries: [...dates[dateIndex].deliveries, createGenerationDelivery()]
-      }
-      return dates
-    })
-  }
-
-  const removeDeliveryFromDate = (dateIndex, deliveryIndex) => {
-    setGenerationDates((prev) => {
-      const dates = [...prev]
-      if (dates[dateIndex].deliveries.length === 1) return prev
-      dates[dateIndex] = {
-        ...dates[dateIndex],
-        deliveries: dates[dateIndex].deliveries.filter((_, idx) => idx !== deliveryIndex)
-      }
-      return dates
-    })
-  }
-
-  const addRoutePointToDelivery = (dateIndex, deliveryIndex) => {
-    setGenerationDates((prev) => {
-      const dates = [...prev]
-      const delivery = dates[dateIndex].deliveries[deliveryIndex]
-      dates[dateIndex].deliveries[deliveryIndex] = {
-        ...delivery,
-        route: [...delivery.route, createGenerationPoint(delivery.route.length + 1)]
-      }
-      return dates
-    })
-  }
-
-  const removeRoutePointFromDelivery = (dateIndex, deliveryIndex, pointIndex) => {
-    setGenerationDates((prev) => {
-      const dates = [...prev]
-      const delivery = dates[dateIndex].deliveries[deliveryIndex]
-      if (delivery.route.length === 1) return prev
-      dates[dateIndex].deliveries[deliveryIndex] = {
-        ...delivery,
-        route: delivery.route.filter((_, idx) => idx !== pointIndex)
-      }
-      return dates
-    })
-  }
-
-  const updateRoutePointField = (dateIndex, deliveryIndex, pointIndex, field, value) => {
-    setGenerationDates((prev) => {
-      const dates = [...prev]
-      const route = [...dates[dateIndex].deliveries[deliveryIndex].route]
-      route[pointIndex] = { ...route[pointIndex], [field]: value }
-      dates[dateIndex].deliveries[deliveryIndex] = {
-        ...dates[dateIndex].deliveries[deliveryIndex],
-        route
-      }
-      return dates
-    })
-  }
-
-  const addProductToDelivery = (dateIndex, deliveryIndex) => {
-    setGenerationDates((prev) => {
-      const dates = [...prev]
-      const delivery = dates[dateIndex].deliveries[deliveryIndex]
-      dates[dateIndex].deliveries[deliveryIndex] = {
-        ...delivery,
-        products: [...delivery.products, { productId: '', quantity: 1 }]
-      }
-      return dates
-    })
-  }
-
-  const removeProductFromDelivery = (dateIndex, deliveryIndex, productIndex) => {
-    setGenerationDates((prev) => {
-      const dates = [...prev]
-      const delivery = dates[dateIndex].deliveries[deliveryIndex]
-      dates[dateIndex].deliveries[deliveryIndex] = {
-        ...delivery,
-        products: delivery.products.filter((_, idx) => idx !== productIndex)
-      }
-      return dates
-    })
-  }
-
-  const updateDeliveryProductField = (dateIndex, deliveryIndex, productIndex, field, value) => {
-    setGenerationDates((prev) => {
-      const dates = [...prev]
-      const products = [...dates[dateIndex].deliveries[deliveryIndex].products]
-      products[productIndex] = { ...products[productIndex], [field]: value }
-      dates[dateIndex].deliveries[deliveryIndex] = {
-        ...dates[dateIndex].deliveries[deliveryIndex],
-        products
-      }
-      return dates
-    })
-  }
-
-  const handleGenerateDeliveries = async (event) => {
-    event.preventDefault()
-    setGenerationError(null)
-    try {
-      // Конвертируем структурированные данные в формат API
-      const deliveryData = {}
-      for (const dateEntry of generationDates) {
-        if (!dateEntry.date) continue
-        deliveryData[dateEntry.date] = dateEntry.deliveries.map((delivery) => ({
-          route: delivery.route.map((point) => ({
-            sequence: Number(point.sequence),
-            latitude: Number(point.latitude),
-            longitude: Number(point.longitude)
-          })),
-          products: delivery.products
-            .filter((p) => p.productId)
-            .map((p) => ({
-              productId: Number(p.productId),
-              quantity: Number(p.quantity)
-            }))
-        }))
-      }
-      const response = await api.deliveries.generate(token, { deliveryData })
-      setGenerationResult(response)
-      await loadDeliveries()
-    } catch (err) {
-      setGenerationError(err.message)
-    }
-  }
+};
 
   // === Функции для расчета маршрута ===
   const addCalcRoutePoint = () => {
