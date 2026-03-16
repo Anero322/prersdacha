@@ -68,10 +68,4 @@ export const oldApi = {
   fetchDeliveries: (token) => apiRequest('/old/deliveries', { token })
 }
 
-export function buildEndpoint(base, ...parts) {
-  return [base, ...parts].join('/')
-}
-
-export function withAuth(request, token) {
-  return { ...request, token }
-}
+const url = `${API_URL}/users/${id}`;  // понятнее и без лишних функций
