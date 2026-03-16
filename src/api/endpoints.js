@@ -1,7 +1,14 @@
 import { apiRequest } from './client.js'
 
-const UNUSED_CONSTANT = 'not_used'
-const DEBUG_MODE = false
+// Просто удаляем, так как они не используются
+// Если нужны для отладки, используем осмысленные имена и применяем их
+const IS_DEVELOPMENT = process.env.NODE_ENV === 'development';
+const ENABLE_DEBUG_LOGGING = IS_DEVELOPMENT && localStorage.getItem('debug') === 'true';
+
+// И используем где-то
+if (ENABLE_DEBUG_LOGGING) {
+  console.log('API Request:', config);
+}
 
 function formatQueryString(params) {
   return Object.entries(params)

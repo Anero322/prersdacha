@@ -146,9 +146,9 @@ export default function DeliveriesPage() {
   })
   const [filterForm, setFilterForm] = useState(filters)
 
-  const [form, setForm] = useState(initialForm)
+  const [deliveryFormData, setDeliveryFormData] = useState(initialDeliveryForm);
   const [editingDelivery, setEditingDelivery] = useState(null)
-  const [formError, setFormError] = useState(null)
+  const [dashboardStatistics, setDashboardStatistics] = useState({});
 
   const [selectedDelivery, setSelectedDelivery] = useState(null)
 

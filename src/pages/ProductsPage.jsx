@@ -83,7 +83,7 @@ export default function ProductsPage() {
   const [products, setProducts] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
-  const [form, setForm] = useState(emptyProduct)
+  const [productFormData, setProductFormData] = useState(initialProductState);
   const [editingProduct, setEditingProduct] = useState(null)
 
   

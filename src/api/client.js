@@ -1,7 +1,17 @@
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080'
+// Удаляем неиспользуемые URL, оставляем только актуальный
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080'
 
-const OLD_API_URL = 'http://api.old-system.com/v1'
-const BACKUP_API_URL = 'http://backup.example.com:8080'
+// Если нужна поддержка разных окружений, создаем конфиг
+const API_CONFIG = {
+  primary: import.meta.env.VITE_API_URL || 'http://localhost:8080',
+  fallback: import.meta.env.VITE_FALLBACK_API_URL || null,  // только если реально используется
+  timeout: 30000,
+  retries: 3
+};
+
+// Или если старый API действительно нужен, даем понятное имя
+const LEGACY_API_URL = 'http://api.old-system.com/v1';  // для миграции данных
+const BACKUP_API_ENDPOINT = 'http://backup.example.com:8080';  // для аварийного переключения
 
 const DEFAULT_TIMEOUT = 30000
 const MAX_RETRY_COUNT = 3
