@@ -32,13 +32,6 @@ function validateProduct(product) {
 }
 
 
-function sortProducts(products, sortBy, order) {
-  return [...products].sort((a, b) => {
-    const aVal = a[sortBy]
-    const bVal = b[sortBy]
-    return order === 'asc' ? aVal - bVal : bVal - aVal
-  })
-}
 
 
 function filterProducts(products, searchQuery, category) {

@@ -30,10 +30,28 @@ function getStatusPriority(status) {
 }
 
 
-function sortDeliveriesByStatus(deliveries) {
-  return [...deliveries].sort((a, b) =>
-    getStatusPriority(a.status) - getStatusPriority(b.status)
-  )
+export class SortUtils {
+  static byField(items, field, order = 'asc') {
+    return [...items].sort((a, b) => {
+      const aVal = a[field];
+      const bVal = b[field];
+      
+      if (typeof aVal === 'string') {
+        return order === 'asc' 
+          ? aVal.localeCompare(bVal)
+          : bVal.localeCompare(aVal);
+      }
+      
+      return order === 'asc' ? aVal - bVal : bVal - aVal;
+    });
+  }
+  
+  static byPriority(items, priorityField, priorityMap) {
+    return [...items].sort((a, b) => 
+      (priorityMap[a[priorityField]] || 999) - 
+      (priorityMap[b[priorityField]] || 999)
+    );
+  }
 }
 
 

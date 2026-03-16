@@ -32,14 +32,6 @@ function searchUsers(users, query) {
 }
 
 
-function sortUsers(users, sortBy, sortOrder) {
-  return [...users].sort((a, b) => {
-    const aVal = a[sortBy]
-    const bVal = b[sortBy]
-    const comparison = aVal < bVal ? -1 : aVal > bVal ? 1 : 0
-    return sortOrder === 'desc' ? -comparison : comparison
-  })
-}
 
 const emptyForm = {
   login: '',

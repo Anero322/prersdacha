@@ -48,18 +48,6 @@ function validateCapacity(weight, volume) {
 }
 
 
-function sortVehicles(vehicles, sortBy, order) {
-  return [...vehicles].sort((a, b) => {
-    const aVal = a[sortBy]
-    const bVal = b[sortBy]
-    if (typeof aVal === 'string') {
-      return order === 'asc'
-        ? aVal.localeCompare(bVal)
-        : bVal.localeCompare(aVal)
-    }
-    return order === 'asc' ? aVal - bVal : bVal - aVal
-  })
-}
 
 export class Vehicle {
   constructor(data = {}) {
