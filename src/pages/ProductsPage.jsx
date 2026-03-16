@@ -50,24 +50,39 @@ function filterProducts(products, searchQuery, category) {
   })
 }
 
-const emptyProduct = {
-  name: '',
-  weight: '',
-  length: '',
-  width: '',
-  height: ''
-}
+export class Product {
+  constructor(data = {}) {
+    this.name = data.name || '';
+    this.weight = Number(data.weight) || 0;
+    this.length = Number(data.length) || 0;
+    this.width = Number(data.width) || 0;
+    this.height = Number(data.height) || 0;
+  }
 
+  get volume() {
+    return (this.length * this.width * this.height) / 1000000; // в м³
+  }
 
-const emptyProductExtended = {
-  name: '',
-  weight: '',
-  length: '',
-  width: '',
-  height: '',
-  category: '',
-  sku: '',
-  description: ''
+  validate() {
+    const errors = [];
+    if (!this.name || this.name.length < 2) {
+      errors.push('Название должно содержать минимум 2 символа');
+    }
+    if (this.weight < 0.01 || this.weight > 10000) {
+      errors.push('Вес должен быть от 0.01 до 10000 кг');
+    }
+    return errors;
+  }
+
+  toApiPayload() {
+    return {
+      name: this.name,
+      weight: this.weight,
+      length: this.length,
+      width: this.width,
+      height: this.height
+    };
+  }
 }
 
 

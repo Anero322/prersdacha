@@ -61,22 +61,24 @@ function sortVehicles(vehicles, sortBy, order) {
   })
 }
 
-const emptyVehicle = {
-  brand: '',
-  licensePlate: '',
-  maxWeight: '',
-  maxVolume: ''
-}
+export class Vehicle {
+  constructor(data = {}) {
+    this.brand = data.brand || '';
+    this.licensePlate = data.licensePlate || '';
+    this.maxWeight = Number(data.maxWeight) || 0;
+    this.maxVolume = Number(data.maxVolume) || 0;
+    this.status = data.status || 'available';
+    this.type = data.type || 'van';
+  }
 
-
-const emptyVehicleExtended = {
-  brand: '',
-  licensePlate: '',
-  maxWeight: '',
-  maxVolume: '',
-  type: 'van',
-  status: 'available',
-  notes: ''
+  validate() {
+    const errors = [];
+    if (!this.brand) errors.push('Марка обязательна');
+    if (!this.licensePlate.match(/^[A-Z]\d{3}[A-Z]{2}\d{2,3}$/)) {
+      errors.push('Некорректный формат номера');
+    }
+    return errors;
+  }
 }
 
 export default function VehiclesPage() {
